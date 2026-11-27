@@ -15,6 +15,16 @@
         group: amd-edf
         mode: '0644'
 
+    # the driver stages RPU programs here and remoteproc (on the host kernel) reads them,
+    # the folder reaches the driver container through its /lib/firmware bind mount
+    - name: create RPU firmware staging directory
+      file:
+        path: /lib/firmware/uscope
+        state: directory
+        owner: root
+        group: root
+        mode: '0755'
+
 
 - hosts: localhost
   tasks:
