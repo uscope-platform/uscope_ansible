@@ -28,10 +28,11 @@
       git:
         repo: "https://github.com/uscope-platform/uscope_server_js"
         dest: docker/server/code
+      register: server_clone
 
     - name: Build server container
       command:
-        cmd: podman build --ssh default --platform linux/arm64 -t docker.io/library/server:latest server
+        cmd: podman build --ssh default --platform linux/arm64 --build-arg VERSION={{ server_clone.after[:7] }} -t docker.io/library/server:latest server
         chdir: docker
 
     - name: Remove stale image archive (podman save will not overwrite)
