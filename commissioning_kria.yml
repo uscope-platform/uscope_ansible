@@ -23,11 +23,3 @@
 - import_playbook: update_driver_aarch64.yml
 - import_playbook: update_compose_file.yml
 
-# ########################################################
-# #             PREPARE HOST ENVIRONMENT                 #
-# ########################################################
-
-- hosts: uzed
-  remote_user: petalinux
-  roles:
-    - containers_deploy

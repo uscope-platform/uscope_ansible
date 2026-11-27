@@ -32,7 +32,7 @@
   
     - name: Remove driver container
       docker_container:
-        name: petalinux-driver-1
+        name: amd-edf-driver-1
         state: absent
 
     - name: Remove driver image
